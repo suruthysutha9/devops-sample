@@ -17,6 +17,15 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser test
+        run: npm run test:e2e
+
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
         with:
